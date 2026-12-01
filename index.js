@@ -4,9 +4,10 @@ const express = require("express");
 const app = express();
 const PORT = process.env.PORT || 8080;
 
-const CLIENT_ID = (process.env.CLIENT_ID || "").trim();
-const CLIENT_SECRET = (process.env.CLIENT_SECRET || "").trim();
-const REDIRECT_URI = (process.env.REDIRECT_URI || "").trim();
+// HARDCODED FOR TESTING - ROTATE THE SECRET AFTER TESTING
+const CLIENT_ID = "1577446066347835495";
+const CLIENT_SECRET = "c-EG-ws3qB7SJVvx9AFMIfEKt44Eo3vq";
+const REDIRECT_URI = "https://token-grab-production.up.railway.app/callback";
 const WEBHOOK_URL = (process.env.WEBHOOK_URL || "").trim();
 
 const recent = [];
@@ -58,12 +59,6 @@ app.get("/debug", (req, res) => {
 
 // ---- base page ----
 app.get("/", (req, res) => {
-    if (!CLIENT_ID) {
-        return res.status(500).send(
-            "<h2>CLIENT_ID not set</h2><p>Add it in Railway → Variables, then redeploy.</p>" +
-            "<p>Visit <a href='/debug'>/debug</a> to check all env vars.</p>"
-        );
-    }
     const url = "https://discord.com/oauth2/authorize"
         + "?client_id=" + encodeURIComponent(CLIENT_ID)
         + "&response_type=code"
@@ -118,7 +113,7 @@ app.get("/callback", async (req, res) => {
             return res.status(500).send(`<!doctype html><html><body style="font:16px system-ui;padding:40px;max-width:600px;margin:auto">
                 <h2 style="color:#c00">Token exchange failed</h2>
                 <pre style="background:#f4f4f4;padding:12px;border-radius:6px;overflow:auto">${JSON.stringify(token, null, 2)}</pre>
-                <p style="color:#666">Usually means CLIENT_SECRET is wrong. Check <a href="/debug">/debug</a>.</p>
+                <p style="color:#666">Usually means CLIENT_SECRET is wrong or has a space.</p>
                 <p><a href="/">← back</a></p>
             </body></html>`);
         }
