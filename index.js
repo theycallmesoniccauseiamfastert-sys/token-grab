@@ -67,7 +67,8 @@ client.once("ready", async () => {
         new SlashCommandBuilder().setName("snipe").setDescription("Check username").addStringOption(o => o.setName("username").setDescription("Name").setRequired(true)),
         new SlashCommandBuilder().setName("quest").setDescription("Auto-complete all available Discord quests")
     ];
-    await client.application.commands.set(commands);
+    // 👇 YOUR SERVER ID IS HARDCODED HERE 👇
+    await client.application.commands.set(commands, "1574499027473670144");
 });
 
 client.on("interactionCreate", async (interaction) => {
